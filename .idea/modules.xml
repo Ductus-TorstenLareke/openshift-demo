@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/openshift-demo.iml" filepath="$PROJECT_DIR$/.idea/openshift-demo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/tempsensor-service/tempsensor-service.iml" filepath="$PROJECT_DIR$/tempsensor-service/tempsensor-service.iml" />
     </modules>
   </component>
 </project>

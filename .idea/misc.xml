@@ -6,6 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/thermostat-service/pom.xml" />
         <option value="$PROJECT_DIR$/tempsensor-service-spring/pom.xml" />
+        <option value="$PROJECT_DIR$/tempsensor-service/pom.xml" />
       </list>
     </option>
   </component>
