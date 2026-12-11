@@ -15,13 +15,13 @@
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
         </processorPath>
-        <module name="tempsensor-service-spring" />
+        <module name="tempsensor-service" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="tempsensor-service-spring" options="-parameters" />
+      <module name="tempsensor-service" options="-parameters" />
       <module name="thermostat-service" options="-parameters" />
     </option>
   </component>
