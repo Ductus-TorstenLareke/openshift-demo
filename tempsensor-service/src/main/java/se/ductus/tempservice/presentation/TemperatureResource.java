@@ -1,30 +1,32 @@
 package se.ductus.tempservice.presentation;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.*;
+import org.jboss.resteasy.reactive.ResponseStatus;
 import se.ductus.tempservice.application.dto.HeatingRequestDto;
 import se.ductus.tempservice.application.dto.TemperatureResponseDto;
 import se.ductus.tempservice.application.mappers.TemperatureMapper;
 import se.ductus.tempservice.application.services.TemperatureService;
 import se.ductus.tempservice.domain.Temperature;
 
-@RestController
-@RequestMapping("/temperature-sensor")
-public class TemperatureController {
+@Path("/temperature-sensor")
+public class TemperatureResource {
 
-    @Autowired
+    @Inject
     TemperatureService temperatureService;
 
-    @GetMapping("/temperature")
+    @GET
+    @Path("/temperature")
+    @ResponseStatus(200)
     public TemperatureResponseDto temperature(){
         Temperature temperature = temperatureService.getCurrentTemperature();
         return TemperatureMapper.toDto(temperature);
     }
 
-    @PutMapping("/heating")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void setHeating(@RequestBody HeatingRequestDto heatingRequestDto){
+    @PUT
+    @Path("/heating")
+    @ResponseStatus(204)
+    public void setHeating(HeatingRequestDto heatingRequestDto){
         temperatureService.setHeating(heatingRequestDto.heating);
     }
 }
