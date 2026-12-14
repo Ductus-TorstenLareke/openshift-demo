@@ -1,15 +1,12 @@
 package se.ductus.tempservice.infrastructure;
 
-import org.springframework.scheduling.annotation.EnableScheduling;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import io.quarkus.scheduler.Scheduled;
+import jakarta.enterprise.context.ApplicationScoped;
 import se.ductus.tempservice.domain.Temperature;
 import se.ductus.tempservice.domain.TemperatureProvider;
 import se.ductus.tempservice.infrastructure.util.TemperatureRandomizer;
 
-
-@Component("InMemory")
-@EnableScheduling
+@ApplicationScoped
 public class InMemoryTemperatureProvider implements TemperatureProvider {
 
     private final Temperature temperature;
@@ -20,7 +17,7 @@ public class InMemoryTemperatureProvider implements TemperatureProvider {
     }
 
     // Will execute once every second
-    @Scheduled(fixedRate = 1000)
+    @Scheduled(every = "1s")
     void alterTemperature() {
 
         float MAX_TEMPERATURE = 35f;
