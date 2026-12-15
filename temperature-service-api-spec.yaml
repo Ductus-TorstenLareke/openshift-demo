@@ -4,17 +4,30 @@ components:
   schemas:
     HeatingRequest:
       type: object
+      required:
+      - heating
       properties:
         heating:
           type: boolean
     TemperatureResponse:
       type: object
+      required:
+      - celsius
       properties:
         celsius:
           type: number
           format: float
+  parameters:
+    TemperatureSensorId:
+      name: temperatureSensorId
+      in: path
+      required: true
+      schema:
+        type: string
 paths:
   /temperature-sensor/{temperatureSensorId}/heating:
+    parameters:
+    - $ref: "#/components/parameters/TemperatureSensorId"
     put:
       requestBody:
         content:
@@ -26,11 +39,15 @@ paths:
         "204":
           description: No Content
         "400":
-          description: Bad Request
+          description: Unknown sensor or invalid heating request
+        "502":
+          description: The sensor could not handle the request
       summary: Set Heating
       tags:
       - Temperature Resource
   /temperature-sensor/{temperatureSensorId}/temperature:
+    parameters:
+    - $ref: "#/components/parameters/TemperatureSensorId"
     get:
       responses:
         "200":
@@ -39,6 +56,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TemperatureResponse"
+        "400":
+          description: Unknown sensor
+        "502":
+          description: The sensor did not return a temperature
       summary: Temperature
       tags:
       - Temperature Resource

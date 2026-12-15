@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: temperature-service
+  annotations:
+    image.openshift.io/triggers: >-
+      [{"from":{"kind":"ImageStreamTag","name":"temperature-service:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"temperature-service\")].image"}]
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: temperature-service
+  template:
+    metadata:
+      labels:
+        app: temperature-service
+    spec:
+      containers:
+        - name: temperature-service
+          image: temperature-service:latest
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            tcpSocket:
+              port: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: temperature-service
+spec:
+  selector:
+    app: temperature-service
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

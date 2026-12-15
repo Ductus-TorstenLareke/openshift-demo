@@ -36,7 +36,7 @@ oc get routes
 ```
 Identify the Address for the Thermostat system and access the swagger at `https://<thermostat-address>/q/swagger-ui`
 
-Furthermore, you can confirm that the current temperature of the sensors are dropping to MIN, by calling the Temperrature endpoints at `https://<temperature-sensor-address>/swagger-ui.html`
+You can check a sensor's current temperature by calling its temperature endpoint at `https://<temperature-sensor-address>/q/swagger-ui/`. For a Spring sensor used before Task 2, use `/swagger-ui.html`.
 
 > **HINT** - *The problem with the Thermostat system is located in the `controlTemperature` method, place a breakpoint here to identify the problem.*
 
@@ -61,6 +61,28 @@ Currently the Temperature Sensor System is written with Spring. Your next task i
 Currently the Thermostat system builds the url to specific temperature sensor by using the `temperatureSensorId` as address (as it is also the service name). This works but is a crude soulution. Best would be if the Thermostat system instead calls a `TemperatureService` which handles each temperature sensor request and routes it to the correct temperature sensor.
 
 Implement the [Temperature Service Api Spec](./temperature-service-api-spec.yaml)
+
+### Build and test in OpenShift
+
+Run these commands from the repository root in the project where the thermostat and sensors are running.
+
+```sh
+oc apply -f build-temperature-service.yaml
+oc start-build temperature-service --from-dir=temperature-service --wait
+oc apply -f deployment-temperature-service.yaml
+oc rollout status deployment/temperature-service
+```
+
+The thermostat calls the internal service at `http://temperature-service:8080`. The service maps `temperature-sensor-1` and `temperature-sensor-2` to the corresponding OpenShift services. Set `TEMPERATURE_SENSOR_1_URL` or `TEMPERATURE_SENSOR_2_URL` on the deployment to change their addresses.
+
+To try the Temperature Service API locally, run `oc port-forward svc/temperature-service 18080:8080` in a separate terminal. Open Swagger UI at `http://localhost:18080/q/swagger-ui/`, or request each sensor's temperature through the service.
+
+```sh
+curl http://localhost:18080/temperature-sensor/temperature-sensor-1/temperature
+curl http://localhost:18080/temperature-sensor/temperature-sensor-2/temperature
+```
+
+To test the full control loop, set a thermostat setpoint above the current sensor temperature and repeat the corresponding GET after a few seconds. Lower the setpoint below the current temperature to verify that the sensor cools down.
 
 ## Task 4: Add Thermostat History Service
 
