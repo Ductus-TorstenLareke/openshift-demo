@@ -57,15 +57,14 @@ public class ThermostatService {
         }
         for (TemperatureSetpoint temperatureSetpoint : temperatureSetpoints) {
             String sensorId = temperatureSetpoint.temperatureSensorId;
-            String url = String.format("http://%s:8080", sensorId);
             Temperature temperature = temperatureSensorService.getTemperature(sensorId);
             // Heat towards target temp if below
             if (temperature.celsius < temperatureSetpoint.celsius) {
-                temperatureSensorService.setHeating(url, new Heating(true));
+                temperatureSensorService.setHeating(sensorId, new Heating(true));
             }
             // Heating is not needed, already at or above target temperature
             else {
-                temperatureSensorService.setHeating(url, new Heating(false));
+                temperatureSensorService.setHeating(sensorId, new Heating(false));
             }
 
         }

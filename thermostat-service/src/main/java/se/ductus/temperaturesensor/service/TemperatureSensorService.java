@@ -1,6 +1,5 @@
 package se.ductus.temperaturesensor.service;
 
-import io.quarkus.rest.client.reactive.Url;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
@@ -18,6 +17,6 @@ public interface TemperatureSensorService {
     Temperature getTemperature(@PathParam("sensorId") String sensorId);
 
     @PUT
-    @Path("/heating")
-    void setHeating(@Url String url, Heating heating);
+    @Path("{sensorId}/heating")
+    void setHeating(@PathParam("sensorId") String sensorId, Heating heating);
 }
